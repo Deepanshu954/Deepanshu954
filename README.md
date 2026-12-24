@@ -28,12 +28,10 @@ Shortening a link is easy. The hard part is staying fast when everyone opens the
 
 ```mermaid
 flowchart LR
-    Visitor --> Nginx[nginx]
-    Nginx --> App1[App server 1]
-    Nginx --> App2[App server 2]
-    App1 & App2 --> Redis[(Redis<br/>cache, rate limits)]
-    App1 & App2 --> Shards[(PostgreSQL<br/>2 shards + replicas)]
-    App1 & App2 -.->|clicks, in the background| Kafka[(Kafka)] --> Analytics[(Analytics)]
+    Visitor --> Nginx[nginx] --> App[2 app servers]
+    App -->|popular links| Redis[(Redis)]
+    App -->|all other links| Shards[(PostgreSQL<br/>2 shards + replicas)]
+    App -.->|clicks, in the background| Kafka[(Kafka)] --> Analytics[(Click statistics)]
 ```
 
 - **Consistent hashing** spreads the links over the databases, so adding one moves about a third of the links instead of nearly all.
@@ -45,21 +43,16 @@ flowchart LR
 | Project | What it does | Built with |
 |---|---|---|
 | [**Sentinel**](https://github.com/Deepanshu954/sentinel) | Predicts API traffic and adds or removes servers before the load arrives | Go, Java, Python, Kafka |
-| [**EventPulse**](https://github.com/Deepanshu954/event-pulse) ([live](https://event-pulse-rose.vercel.app)) | Ticket booking that never sells a seat twice, even when many people book at once | Java, Spring Boot, PostgreSQL, React |
+| [**EventPulse**](https://github.com/Deepanshu954/event-pulse) ([live](https://event-pulse-rose.vercel.app)) | Ticket booking that keeps the seat count right when many people book at once | Java, Spring Boot, PostgreSQL, React |
 | [**Mystic India**](https://github.com/Deepanshu954/Mystic_India) ([live](https://mystic-india.netlify.app)) | Explore every Indian state and plan a trip day by day | React, TypeScript |
 | [**System Design Lab**](https://github.com/Deepanshu954/SystemDesignLab) ([live](https://systemdes.vercel.app)) | Learn system design with case studies and a capacity calculator | Java, Spring Boot, Next.js |
 
 ## At a glance
 
-| | |
-|---|---|
-| **Problem solving** | 700+ DSA problems · LeetCode contest rating 1600+ · CodeChef 3-star · [my solutions](https://github.com/Deepanshu954/LeetCode) |
-| **Languages** | Java, C++ |
-| **Backend** | Spring Boot, Spring Security, JPA/Hibernate, REST APIs |
-| **Data and messaging** | PostgreSQL, Redis, Kafka |
-| **Tools** | Docker, Git, GitHub Actions, AWS basics |
-| **Education** | B.Tech Computer Science, Bennett University, 2023 to 2027 · CGPA 8.33 |
-| **Hackathons** | Smart India Hackathon 2025 (team leader) and 2024 |
-| **Certificates** | AWS Cloud Practitioner · Operating Systems (Google) · Linux System Programming · Algorithmic Toolbox |
+- **Problem solving:** 700+ DSA problems, LeetCode contest rating 1600+, CodeChef 3-star ([my solutions](https://github.com/Deepanshu954/LeetCode))
+- **Skills:** Java, C++, Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL, Redis, Kafka, Docker, AWS, Git
+- **Education:** B.Tech Computer Science, Bennett University, 2023 to 2027, CGPA 8.33
+- **Hackathons:** Smart India Hackathon, team leader in 2025 and team member in 2024
+- **Certificates:** AWS Cloud Practitioner, Operating Systems (Google), Linux System Programming, Algorithmic Toolbox
 
 <sub>The board in the banner contains changed parts from the <a href="https://github.com/KiCad/kicad-packages3D">KiCad libraries</a>. The picture is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</sub>
