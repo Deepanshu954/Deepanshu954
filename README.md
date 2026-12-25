@@ -1,192 +1,58 @@
-<h1 align="center">
-  Hi there <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Hi.gif" width="30px"/>, I'm Deepanshu Chauhan
-</h1>
-
-<h3 align="center">
-  Java Backend Developer | Distributed Systems | System Design | Competitive Programmer
-</h3>
+<a href="https://deepanshu954.onrender.com">
+  <img src="assets/banner.jpg" alt="Deepanshu Chauhan. Backend engineer. Java, Spring Boot, distributed systems." width="100%">
+</a>
 
 <p align="center">
-  📄 <a href="https://raw.githubusercontent.com/Deepanshu954/Deepanshu954/main/asset/Resume.pdf">Resume</a>
+  <a href="https://deepanshu954.onrender.com"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://deepanshu954.onrender.com/Deepanshu-Chauhan-Resume.pdf"><b>Résumé</b></a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/deepanshu954/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="https://leetcode.com/u/Deepanshu954/"><b>LeetCode</b></a> &nbsp;·&nbsp;
+  <a href="mailto:deepanshu95488@gmail.com"><b>deepanshu95488@gmail.com</b></a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Deepanshu954&color=dc143c&style=flat-square" alt="Profile Views"/>
-</p>
+I'm a final-year Computer Science student at Bennett University who likes finding out why systems slow down or break, and fixing it.
+I work mostly in **Java and Spring Boot**. **I'm looking for a software engineering role and graduate in May 2027.**
 
-<div align="center">
-  <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="400"/>
-</div>
+## TinyScale, a URL shortener that survives failures
 
----
+[**Try it live**](https://deepanshu954.me) &nbsp;·&nbsp; [**Code**](https://github.com/Deepanshu954/distributed-url-shortener) &nbsp;·&nbsp; [**Test report**](https://github.com/Deepanshu954/distributed-url-shortener/blob/master/docs/load-test.md) &nbsp;·&nbsp; Java 21, Spring Boot, PostgreSQL, Redis, Kafka, Docker
 
-## 👨‍💻 About Me
+Shortening a link is easy. The hard part is staying fast when everyone opens the same link, and staying up when a part of the system dies.
 
-- 🎓 **B.Tech in Computer Science & Engineering** | Bennett University | Expected Graduation: May 2027
-- 💼 **Currently Seeking:** Backend Engineering (SDE) roles — Java / Spring Boot, at product-based companies
-- 🧠 **Core Expertise:** Data Structures & Algorithms, System Design (HLD/LLD), Distributed Systems, Backend Development
-- 💪 **LeetCode:** 750+ problems solved | Rating: 1800+ &nbsp;|&nbsp; 🏅 **CodeChef:** 4★
-- 🏆 **Smart India Hackathon** — Participant, 2024 & 2025
-- 📫 **Reach me:** deepanshu95488@gmail.com
+| I tested | Result |
+|---|---|
+| 1,000 redirects a second for a minute | **0 of 60,001 failed**, 95% answered within **7.3 ms** |
+| Stopping both database replicas, Redis, Kafka and one app server, one after another | **0 of 13,797 redirects failed** |
 
----
+<sub>The full Docker stack and the load generator on one 4-core machine, 22 December 2026.</sub>
 
-## 🔗 Connect With Me
+```mermaid
+flowchart LR
+    Visitor --> Nginx[nginx] --> App[2 app servers]
+    App -->|popular links| Redis[(Redis)]
+    App -->|all other links| Shards[(PostgreSQL<br/>2 shards + replicas)]
+    App -.->|clicks, in the background| Kafka[(Kafka)] --> Analytics[(Click statistics)]
+```
 
-<p align="left">
-  <a href="https://www.linkedin.com/in/deepanshu954/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="https://leetcode.com/u/Deepanshu954/" target="_blank">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/>
-  </a>
-  <a href="https://github.com/Deepanshu954" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  <a href="mailto:deepanshu95488@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-</p>
+- **Consistent hashing** spreads the links over the databases, so adding one moves about a third of the links instead of nearly all.
+- **Redis answers popular links.** When an entry is missing, one request reloads it while the others wait.
+- **Every dependency has a circuit breaker,** so a broken part is skipped, not waited for.
 
----
+## More projects
 
-## 🛠️ Tech Stack
+| Project | What it does | Built with |
+|---|---|---|
+| [**Sentinel**](https://github.com/Deepanshu954/sentinel) | Predicts API traffic and adds or removes servers before the load arrives | Go, Java, Python, Kafka |
+| [**EventPulse**](https://github.com/Deepanshu954/event-pulse) ([live](https://event-pulse-rose.vercel.app)) | Ticket booking that keeps the seat count right when many people book at once | Java, Spring Boot, PostgreSQL, React |
+| [**Mystic India**](https://github.com/Deepanshu954/Mystic_India) ([live](https://mystic-india.netlify.app)) | Explore every Indian state and plan a trip day by day | React, TypeScript |
+| [**System Design Lab**](https://github.com/Deepanshu954/SystemDesignLab) ([live](https://systemdes.vercel.app)) | Learn system design with case studies and a capacity calculator | Java, Spring Boot, Next.js |
 
-### **Languages**
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+## At a glance
 
-### **Backend & Frameworks**
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=spring-security&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+- **Problem solving:** 700+ DSA problems, LeetCode contest rating 1600+, CodeChef 3-star ([my solutions](https://github.com/Deepanshu954/LeetCode))
+- **Skills:** Java, C++, Spring Boot, Spring Security, JPA/Hibernate, PostgreSQL, Redis, Kafka, Docker, AWS, Git
+- **Education:** B.Tech Computer Science, Bennett University, 2023 to 2027, CGPA 8.33
+- **Hackathons:** Smart India Hackathon, team leader in 2025 and team member in 2024
+- **Certificates:** AWS Cloud Practitioner, Operating Systems (Google), Linux System Programming, Algorithmic Toolbox
 
-### **Databases**
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![InfluxDB](https://img.shields.io/badge/InfluxDB-22ADF6?style=for-the-badge&logo=influxdb&logoColor=white)
-
-### **Frontend**
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-
-### **DevOps & Tools**
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
-
----
-
-## 🚀 Featured Projects
-
-### 🔹 [Sentinel — ML-Powered Auto-Scaling System](https://github.com/Deepanshu954/sentinel)
-**Tech Stack:** Go · Java/Spring Boot · Python/FastAPI · Kafka · InfluxDB · Prometheus · Grafana · XGBoost
-
-- Distributed auto-scaling system using ML-based traffic prediction, across a 3-service architecture: Go Gateway → Java Orchestrator → Python/FastAPI ML Service
-- Integrated **XGBoost + Isolation Forest** ensemble for real-time anomaly detection and traffic forecasting
-- **30/30 validation checks** passing — full production readiness
-- Delivered a **43% reduction in P95 latency** at 95M+ request scale
-- Real-time observability via Kafka, InfluxDB, Prometheus & Grafana dashboards
-
----
-
-### 🔹 [Distributed URL Shortener](https://github.com/Deepanshu954/url-shortener)
-**Tech Stack:** Java/Spring Boot · Redis · PostgreSQL · Docker · AWS
-
-- High-performance URL shortening service sustaining **1,000+ req/s** throughput
-- Snowflake-style ID generation + Base62 encoding for compact, collision-free short URLs
-- Token-bucket rate limiting; **90%+ Redis cache hit rate** for sub-millisecond lookups, PostgreSQL for persistence
-- Spring Security-backed REST APIs, containerized with Docker, deployed on AWS with auto-scaling
-
----
-
-### 🔹 [TrustChain-FL — Blockchain + Federated Learning Security](https://github.com/Deepanshu954/TrustChain-FL)
-**Tech Stack:** Solidity · PyTorch · Flower (FL) · Web3.py · Python
-
-- Trust-aware federated learning framework using on-chain smart contracts for client reputation scoring
-- **93.7% detection rate** for malicious clients via Byzantine-fault-tolerant aggregation
-- Published research on blockchain-integrated FL security mechanisms
-
----
-
-### 🔹 [Mystic India — Cultural Showcase Platform](https://github.com/Deepanshu954/Mystic_India) | [Live Demo](https://mystic-india.netlify.app/)
-**Tech Stack:** HTML5 · CSS3 · JavaScript · Netlify
-
-- Responsive frontend showcasing Indian cultural heritage with modern UI/UX
-- 90+ Lighthouse performance score; CI/CD pipeline for automated deployments
-
----
-
-## 📚 Research & Academic Work
-
-### **Community Detection in Social Networks** | Semester VI Project
-- Proposed DW-Louvain framework combining the Louvain algorithm with an Independent Cascade diffusion model
-- Applied to the Facebook Social Circles dataset (80k+ nodes) for community structure analysis
-
----
-
-## 📜 Certifications
-
-- ✅ **AWS Cloud Practitioner Foundations**
-- ✅ **Operating Systems** — Google
-- ✅ **Linux System Programming**
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-![Profile Summary](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Deepanshu954&theme=github_dark)
-
-<p>
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Deepanshu954&theme=tokyonight-duo" alt="GitHub Streak" height="180"/>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Deepanshu954&theme=github_dark" alt="Most Used Languages" height="180"/>
-</p>
-
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Deepanshu954&theme=tokyo-night)
-
-</div>
-
----
-
-## 💻 LeetCode Progress
-
-<p align="center">
-  <img src="https://leetcard.jacoblin.cool/Deepanshu954?theme=dark&ext=heatmap" alt="LeetCode Stats & Heatmap" />
-</p>
-
-<div align="center">
-
-**750+ Problems Solved** | **Rating: 1800+** | **Focus Areas: Heaps, Graphs, DP, Advanced DS**
-
-</div>
-
----
-
-## 🎯 Current Focus
-
-- 🎯 Interview-ready prep across **DSA, LLD, System Design & API Design** for product-based SDE roles
-- 🏗️ Deepening **HLD/LLD** — distributed systems trade-offs, design patterns, real-world system case studies
-- 🔥 Sharpening pattern mastery — Heaps, Two Pointers, Sliding Window, Graphs & DP
-- 🎓 Targeting Backend Engineering roles at product-based companies
-
----
-
-<div align="center">
-
-### 💬 Let's Connect and Build Something Amazing Together!
-
-</div>
+<sub>The board in the banner contains changed parts from the <a href="https://github.com/KiCad/kicad-packages3D">KiCad libraries</a>. The picture is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</sub>
