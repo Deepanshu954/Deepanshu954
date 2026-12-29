@@ -46,6 +46,7 @@ flowchart LR
 | [**EventPulse**](https://github.com/Deepanshu954/event-pulse) ([live](https://event-pulse-rose.vercel.app)) | Ticket booking that keeps the seat count right when many people book at once | Java, Spring Boot, PostgreSQL, React |
 | [**Mystic India**](https://github.com/Deepanshu954/Mystic_India) ([live](https://mystic-india.netlify.app)) | Explore every Indian state and plan a trip day by day | React, TypeScript |
 | [**System Design Lab**](https://github.com/Deepanshu954/SystemDesignLab) ([live](https://systemdes.vercel.app)) | Learn system design with case studies and a capacity calculator | Java, Spring Boot, Next.js |
+| [**QueryPilot AI**](https://github.com/Deepanshu954/QueryPilot-AI) ([live](https://ask-querypilot.onrender.com)) | Ask a database in plain words and get an answer, a chart and the SQL behind it | Python, FastAPI, LangGraph, React |
 
 ## At a glance
 
